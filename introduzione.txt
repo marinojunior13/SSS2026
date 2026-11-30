@@ -1,3 +1,4 @@
 Benvenuto nel mio primo repository fatto dal mio collega
+Benvenuto nel mio primo repository
 
 Esercitazione 1 - Git Lab.
