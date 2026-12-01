@@ -1,0 +1,25 @@
+services:
+
+  backend:
+    image: somebanking-backend:v2
+    networks:
+      - banking-network
+
+  frontend:
+    image: somebanking-frontend:v2
+    networks:
+      - banking-network
+
+  nginx:
+    image: somebanking-nginx:v1
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+      - frontend
+    networks:
+      - banking-network
+
+networks:
+  banking-network:
+    driver: bridge
