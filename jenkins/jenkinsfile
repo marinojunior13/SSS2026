@@ -1,0 +1,34 @@
+pipeline {
+    agent any
+
+    options {
+        skipDefaultCheckout()
+    }
+
+    stages {
+
+        stage('Clone Repository') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Build Backend') {
+            steps {
+                sh 'docker build -t somebanking-backend:jenkins ./esercitazione-03-somebanking/backend'
+            }
+        }
+
+        stage('Build Frontend') {
+            steps {
+                sh 'docker build -t somebanking-frontend:jenkins ./esercitazione-03-somebanking/frontend'
+            }
+        }
+
+        stage('Verify Docker Images') {
+            steps {
+                sh 'docker images'
+            }
+        }
+    }
+}
